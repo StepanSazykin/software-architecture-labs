@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="940" viewBox="0 0 1320 940" role="img" aria-labelledby="title">
+<title id="title">Диаграмма вариантов использования GreenData</title>
+<defs><marker id="arrow" markerWidth="10" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L9 5.5L1 10" fill="none" stroke="#1b2633" stroke-width="1.5"/></marker></defs>
+<rect width="1320" height="940" fill="white"/>
+<rect x="222" y="24" width="920" height="895" fill="#fafcfe" stroke="#263b51" stroke-width="2"/>
+<g font-family="Arial, DejaVu Sans, sans-serif" fill="#132436" text-anchor="middle">
+<text x="682" y="59" font-size="24" font-weight="700">GreenData — скоринг и рассмотрение заявки</text>
+<g fill="none" stroke="#253749" stroke-width="1.5">
+<path d="M107 448 L145 412 L269 125 H295 M107 448 L160 426 L269 235 H295 M107 448 L180 448 L295 385 M107 448 L180 448 L295 535 M107 448 L160 478 L269 655 H295 M107 448 L145 500 L269 780 H295"/>
+<path d="M1065 385 H1156 L1218 388 M605 655 H1097 L1170 420 L1218 388 M1065 480 L1218 528 M605 780 H1155 L1218 793 M1065 855 H1155 L1218 793"/>
+</g>
+<g fill="none" stroke="#1b2633" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)">
+<path d="M605 125 H754"/><path d="M605 235 L775 149"/><path d="M910 204 V172"/><path d="M755 585 H682 L592 554"/>
+</g>
+<g font-size="16">
+<text x="680" y="113">«include»</text><text x="692" y="212">«include»</text><text x="960" y="194">«extend»</text><text x="688" y="574">«extend»</text>
+</g>
+<ellipse cx="450" cy="125" rx="155" ry="46" fill="#eef5fb" stroke="#263b51" stroke-width="1.6"/>
+<text x="450" y="110" font-size="15" font-weight="700">UC-01 [FR-01]</text>
+<text x="450" y="132" font-size="17"><tspan x="450" dy="0">Запросить скоринг</tspan><tspan x="450" dy="19">из заявки</tspan></text>
+<ellipse cx="450" cy="235" rx="155" ry="46" fill="#eef5fb" stroke="#263b51" stroke-width="1.6"/>
+<text x="450" y="220" font-size="15" font-weight="700">UC-02 [FR-02]</text>
+<text x="450" y="242" font-size="17"><tspan x="450" dy="0">Запросить скоринг</tspan><tspan x="450" dy="19">из карточки контрагента</tspan></text>
+<ellipse cx="910" cy="125" rx="155" ry="46" fill="#eef5fb" stroke="#263b51" stroke-width="1.6"/>
+<text x="910" y="110" font-size="15" font-weight="700">UC-03 [FR-03]</text>
+<text x="910" y="132" font-size="17"><tspan x="910" dy="0">Проверить актуальность</tspan><tspan x="910" dy="19">результата</tspan></text>
+<ellipse cx="910" cy="250" rx="155" ry="46" fill="#eef5fb" stroke="#263b51" stroke-width="1.6"/>
+<text x="910" y="235" font-size="15" font-weight="700">UC-04 [FR-04]</text>
+<text x="910" y="257" font-size="17"><tspan x="910" dy="0">Применить действующий</tspan><tspan x="910" dy="19">результат</tspan></text>
+<ellipse cx="450" cy="385" rx="155" ry="46" fill="#eef5fb" stroke="#263b51" stroke-width="1.6"/>
+<text x="450" y="370" font-size="15" font-weight="700">UC-05 [FR-05]</text>
+<text x="450" y="392" font-size="17"><tspan x="450" dy="0">Передать пакет документов</tspan><tspan x="450" dy="19">на проверку</tspan></text>
+<ellipse cx="910" cy="385" rx="155" ry="46" fill="#eef5fb" stroke="#263b51" stroke-width="1.6"/>
+<text x="910" y="370" font-size="15" font-weight="700">UC-06 [FR-06]</text>
+<text x="910" y="392" font-size="17"><tspan x="910" dy="0">Оформить заключение ДБ</tspan></text>
+<ellipse cx="910" cy="480" rx="155" ry="46" fill="#eef5fb" stroke="#263b51" stroke-width="1.6"/>
+<text x="910" y="465" font-size="15" font-weight="700">UC-07 [FR-07]</text>
+<text x="910" y="487" font-size="17"><tspan x="910" dy="0">Подготовить справку</tspan><tspan x="910" dy="19">и экспресс-анализ</tspan></text>
+<ellipse cx="450" cy="535" rx="155" ry="46" fill="#eef5fb" stroke="#263b51" stroke-width="1.6"/>
+<text x="450" y="520" font-size="15" font-weight="700">UC-08 [FR-08]</text>
+<text x="450" y="542" font-size="17"><tspan x="450" dy="0">Проверить заключение ДБ</tspan></text>
+<ellipse cx="910" cy="585" rx="155" ry="46" fill="#eef5fb" stroke="#263b51" stroke-width="1.6"/>
+<text x="910" y="570" font-size="15" font-weight="700">UC-09 [FR-09]</text>
+<text x="910" y="592" font-size="17"><tspan x="910" dy="0">Вернуть заключение</tspan><tspan x="910" dy="19">на доработку</tspan></text>
+<ellipse cx="450" cy="655" rx="155" ry="46" fill="#eef5fb" stroke="#263b51" stroke-width="1.6"/>
+<text x="450" y="640" font-size="15" font-weight="700">UC-10 [FR-10]</text>
+<text x="450" y="662" font-size="17"><tspan x="450" dy="0">Отозвать проверку</tspan></text>
+<ellipse cx="450" cy="780" rx="155" ry="46" fill="#eef5fb" stroke="#263b51" stroke-width="1.6"/>
+<text x="450" y="765" font-size="15" font-weight="700">UC-11 [FR-11]</text>
+<text x="450" y="787" font-size="17"><tspan x="450" dy="0">Посмотреть статус</tspan><tspan x="450" dy="19">и результат</tspan></text>
+<ellipse cx="910" cy="855" rx="155" ry="46" fill="#eef5fb" stroke="#263b51" stroke-width="1.6"/>
+<text x="910" y="840" font-size="15" font-weight="700">UC-12 [FR-12]</text>
+<text x="910" y="862" font-size="17"><tspan x="910" dy="0">Продолжить рассмотрение</tspan><tspan x="910" dy="19">заявки</tspan></text>
+<g transform="translate(90 440)"><g stroke="#253749" stroke-width="2.2" fill="white"><circle cy="-12" r="9"/><path d="M0 -3V26 M-17 8H17 M0 26L-14 43 M0 26L14 43" fill="none"/></g><text y="64" font-size="16"><tspan x="0" dy="0">Инициатор</tspan><tspan x="0" dy="18">скоринга</tspan></text></g>
+<g transform="translate(1235 380)"><g stroke="#253749" stroke-width="2.2" fill="white"><circle cy="-12" r="9"/><path d="M0 -3V26 M-17 8H17 M0 26L-14 43 M0 26L14 43" fill="none"/></g><text y="64" font-size="16"><tspan x="0" dy="0">Сотрудник</tspan><tspan x="0" dy="18">Дирекции по</tspan><tspan x="0" dy="18">безопасности</tspan></text></g>
+<g transform="translate(1235 520)"><g stroke="#253749" stroke-width="2.2" fill="white"><circle cy="-12" r="9"/><path d="M0 -3V26 M-17 8H17 M0 26L-14 43 M0 26L14 43" fill="none"/></g><text y="64" font-size="16"><tspan x="0" dy="0">Сотрудник УТП</tspan></text></g>
+<g transform="translate(1235 785)"><g stroke="#253749" stroke-width="2.2" fill="white"><circle cy="-12" r="9"/><path d="M0 -3V26 M-17 8H17 M0 26L-14 43 M0 26L14 43" fill="none"/></g><text y="64" font-size="16"><tspan x="0" dy="0">Коммерческий</tspan><tspan x="0" dy="18">директор</tspan></text></g>
+</g>
+</svg>
