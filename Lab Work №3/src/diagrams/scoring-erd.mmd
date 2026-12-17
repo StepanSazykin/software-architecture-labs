@@ -1,0 +1,54 @@
+erDiagram
+    COUNTERPARTY ||--o{ REQUEST_PARTICIPANT : "участвует через"
+    LEASE_REQUEST ||--o{ REQUEST_PARTICIPANT : "включает"
+    COUNTERPARTY ||--o{ SCORING_CARD : "проходит"
+    SCORING_CARD ||--o| SCORING_RESULT : "получает"
+    SCORING_CARD ||--o| DOCUMENT_COLLECTION_TASK : "открывает"
+    REQUEST_PARTICIPANT ||--o{ PARTICIPANT_SCORING : "связан через"
+    SCORING_CARD ||--o{ PARTICIPANT_SCORING : "применяется через"
+    PARTICIPANT_SCORING ||--|{ SCORING_AUDIT : "фиксируется в"
+    COUNTERPARTY {
+        bigint id PK "NOT NULL UNIQUE"
+        text external_ref UK "NOT NULL UNIQUE"
+        text legal_name "NOT NULL"
+    }
+    LEASE_REQUEST {
+        bigint id PK "NOT NULL UNIQUE"
+        text request_number UK "NOT NULL UNIQUE"
+    }
+    REQUEST_PARTICIPANT {
+        bigint id PK "NOT NULL UNIQUE"
+        bigint request_id FK "NOT NULL, часть U1"
+        bigint counterparty_id FK "NOT NULL, часть U1"
+        text role "NOT NULL, часть U1"
+    }
+    SCORING_CARD {
+        bigint id PK "NOT NULL UNIQUE"
+        bigint counterparty_id FK "NOT NULL, U2 при InProgress"
+        text status "NOT NULL"
+        timestamptz created_at "NOT NULL"
+    }
+    SCORING_RESULT {
+        bigint scoring_id PK, FK "NOT NULL UNIQUE"
+        date completed_on "NOT NULL"
+        text decision "NOT NULL"
+    }
+    DOCUMENT_COLLECTION_TASK {
+        bigint scoring_id PK, FK "NOT NULL UNIQUE"
+        text assignee "NOT NULL"
+        text status "NOT NULL"
+        timestamptz created_at "NOT NULL"
+    }
+    PARTICIPANT_SCORING {
+        bigint participant_id PK, FK "NOT NULL, часть составного PK"
+        bigint scoring_id PK, FK "NOT NULL, часть составного PK"
+        timestamptz linked_at "NOT NULL"
+    }
+    SCORING_AUDIT {
+        bigint id PK "NOT NULL UNIQUE"
+        bigint participant_id FK "NOT NULL, часть составного FK"
+        bigint scoring_id FK "NOT NULL, часть составного FK"
+        text action "NOT NULL"
+        text actor "NOT NULL"
+        timestamptz occurred_at "NOT NULL"
+    }

@@ -1,0 +1,73 @@
+sequenceDiagram
+actor I as Инициатор (через GreenData)
+participant H as Контроллер скоринга
+participant S as Сервис сценариев
+participant P as Правила скоринга
+participant R as Репозиторий скоринга
+participant D as PostgreSQL
+I->>H: POST /api/requests/{requestId}/participants/{participantId}/scorings
+alt Идентификаторы неположительные
+    H-->>I: 400 Bad Request
+else Идентификаторы корректны
+    H->>S: ExecuteAsync(requestId, participantId, ct)
+    S->>R: InTransactionAsync(operation, ct)
+    R->>D: BEGIN (READ COMMITTED)
+    D-->>R: Транзакция
+    S->>R: FindParticipantAsync(requestId, participantId, ct)
+    R->>D: SELECT участника (requestId, participantId)
+    D-->>R: Контрагент или пустой результат
+    R-->>S: Participant или null
+    alt Участник отсутствует в заявке
+        S-->>R: operation возвращает null
+        R->>D: COMMIT
+        D-->>R: Подтверждение
+        R-->>S: null
+        S-->>H: null
+        H-->>I: 404 Not Found
+    else Участник найден
+        S->>R: LockCounterpartyAsync(counterpartyId, ct)
+        R->>D: SELECT id FOR NO KEY UPDATE (counterpartyId)
+        D-->>R: Строка заблокирована
+        R-->>S: Блокировка получена
+        S->>R: FindLatestResultAsync(counterpartyId, today, ct)
+        R->>D: SELECT последний завершённый скоринг (counterpartyId, today)
+        D-->>R: Результат или пустой набор
+        R-->>S: CompletedScoring или null
+        opt Найден завершённый результат
+            S->>P: IsCurrent(completedOn, today)
+            P-->>S: true / false
+        end
+        alt Есть действующий результат
+            Note over S: ReusedResult
+        else Действующего результата нет
+            S->>R: FindActiveAsync(counterpartyId, ct)
+            R->>D: SELECT проверку InProgress (counterpartyId)
+            D-->>R: ID или пустой результат
+            R-->>S: scoringId или null
+            alt Проверка уже идёт
+                Note over S: ReusedActive
+            else Проверок нет
+                S->>R: CreateAsync(counterpartyId, now, ct)
+                R->>D: INSERT карточку и задачу сбора документов (counterpartyId, now)
+                D-->>R: scoringId
+                R-->>S: scoringId, ветвь Created
+            end
+        end
+        S->>R: LinkParticipantAsync(participantId, scoringId, now, ct)
+        R->>D: INSERT ON CONFLICT DO NOTHING (participantId, scoringId, now)
+        D-->>R: Число добавленных строк
+        R-->>S: linked
+        opt Связь добавлена
+            S->>R: RecordAuditAsync(scoringId, participantId, outcome, now, ct)
+            R->>D: INSERT scoring_audit (scoringId, participantId, outcome, now)
+            D-->>R: Запись сохранена
+            R-->>S: Завершение
+        end
+        S-->>R: operation возвращает ScoringResponse
+        R->>D: COMMIT
+        D-->>R: Подтверждение
+        R-->>S: ScoringResponse
+        S-->>H: ScoringResponse
+        H-->>I: 201 Created или 200 OK, scoringId и outcome
+    end
+end

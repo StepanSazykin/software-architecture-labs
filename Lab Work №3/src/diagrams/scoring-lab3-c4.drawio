@@ -1,0 +1,194 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="02-containers" name="Контейнеры">
+    <mxGraphModel grid="0" page="1" pageScale="1" pageWidth="1600" pageHeight="1000">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="C4 · L2   Контейнеры" parent="1" vertex="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=32;fontColor=#17324a;fontStyle=1;">
+          <mxGeometry as="geometry" x="40" y="16" width="1500" height="52" />
+        </mxCell>
+        <mxCell id="scope-note" value="Приложения и хранилище системы скоринга" parent="1" vertex="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#43627a;fontStyle=0;">
+          <mxGeometry as="geometry" x="42" y="66" width="1200" height="26" />
+        </mxCell>
+        <mxCell id="boundary" value="Система скоринга контрагентов [System]" parent="1" vertex="1" style="rounded=1;container=0;connectable=0;html=1;align=left;verticalAlign=bottom;spacing=12;strokeColor=#9bb7cd;fillColor=#f4f9fd;fontColor=#43627a;fontSize=18;fontStyle=1;">
+          <mxGeometry as="geometry" x="40" y="135" width="1110" height="747" />
+        </mxCell>
+        <mxCell id="api" value="&lt;b style=&quot;font-size:20px&quot;&gt;API скоринга&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Container: API] ASP.NET Core&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Обрабатывает команды и запросы&lt;br&gt;Применяет правила проверки&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#d7eafb;fontColor=#102d44;strokeColor=#a64b00;strokeWidth=4;">
+          <mxGeometry as="geometry" x="140" y="325" width="360" height="144" />
+        </mxCell>
+        <mxCell id="worker" value="&lt;b style=&quot;font-size:20px&quot;&gt;Обработчик событий&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Container: Worker] .NET Worker Service&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Асинхронно синхронизирует&lt;br&gt;результаты с GreenData&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#d7eafb;fontColor=#102d44;strokeColor=#8ca9be;">
+          <mxGeometry as="geometry" x="755" y="325" width="340" height="144" />
+        </mxCell>
+        <mxCell id="db" value="&lt;b style=&quot;font-size:20px&quot;&gt;База скоринга&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Container: Database] PostgreSQL&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Проверки, документы, аудит&lt;br&gt;и журнал исходящих событий&lt;/span&gt;" parent="1" vertex="1" style="shape=cylinder3;boundedLbl=1;size=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#d7eafb;fontColor=#102d44;strokeColor=#a64b00;strokeWidth=4;">
+          <mxGeometry as="geometry" x="140" y="686" width="360" height="136" />
+        </mxCell>
+        <mxCell id="green" value="&lt;b style=&quot;font-size:20px&quot;&gt;GreenData&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[External System]&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Формы заявок и скоринга&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e9edf1;fontColor=#20344a;strokeColor=#8ca9be;">
+          <mxGeometry as="geometry" x="1320" y="336" width="242" height="122" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="green" target="api" style="html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#43627a;strokeWidth=2;exitX=0.5;exitY=0.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1441" y="207" />
+              <mxPoint x="320" y="207" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label0" parent="1" vertex="1" value="&lt;b&gt;Запускает проверку и читает статус&lt;/b&gt;&lt;br&gt;HTTPS/REST" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fillColor=#ffffff;">
+          <mxGeometry as="geometry" x="733.0" y="166" width="250" height="34" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="worker" target="api" style="html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#43627a;strokeWidth=2;exitX=0.0;exitY=0.5069444444444444;entryX=1.0;entryY=0.5069444444444444;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label1" parent="1" vertex="1" value="&lt;b&gt;Бронирует и подтверждает события&lt;/b&gt;&lt;br&gt;HTTPS/REST" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fillColor=#ffffff;">
+          <mxGeometry as="geometry" x="510.0" y="357" width="236" height="34" />
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="api" target="db" style="html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#43627a;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label2" parent="1" vertex="1" value="&lt;b&gt;Читает и сохраняет данные&lt;/b&gt;&lt;br&gt;SQL/TCP, транзакции" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fillColor=#ffffff;">
+          <mxGeometry as="geometry" x="226.5" y="553" width="187" height="34" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="worker" target="green" style="html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#43627a;strokeWidth=2;exitX=1.0;exitY=0.5208333333333334;entryX=0.0;entryY=0.5245901639344263;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label3" parent="1" vertex="1" value="&lt;b&gt;Передаёт статус и решение&lt;/b&gt;&lt;br&gt;HTTPS/REST" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fillColor=#ffffff;">
+          <mxGeometry as="geometry" x="1113.5" y="359" width="187" height="34" />
+        </mxCell>
+        <mxCell id="lab3-legend" value="Оранжевая рамка — контейнер API скоринга и используемая им база" parent="1" vertex="1" style="text;html=1;align=left;fontSize=19;fontStyle=1;fontColor=#a64b00;">
+          <mxGeometry as="geometry" x="40" y="896" width="1300" height="34" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="03-components-api" name="Компоненты API скоринга">
+    <mxGraphModel grid="0" page="1" pageScale="1" pageWidth="1600" pageHeight="1000">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="C4 · L3   Компоненты API скоринга" parent="1" vertex="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=32;fontColor=#17324a;fontStyle=1;">
+          <mxGeometry as="geometry" x="40" y="16" width="1500" height="52" />
+        </mxCell>
+        <mxCell id="scope-note" value="Синхронные операции и журнал исходящих событий" parent="1" vertex="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontColor=#43627a;fontStyle=0;">
+          <mxGeometry as="geometry" x="42" y="66" width="1200" height="26" />
+        </mxCell>
+        <mxCell id="boundary" value="API скоринга [Container: API] ASP.NET Core" parent="1" vertex="1" style="rounded=1;container=0;connectable=0;html=1;align=left;verticalAlign=bottom;spacing=12;strokeColor=#9bb7cd;fillColor=#f4f9fd;fontColor=#43627a;fontSize=18;fontStyle=1;">
+          <mxGeometry as="geometry" x="40" y="140" width="1092" height="756" />
+        </mxCell>
+        <mxCell id="http" value="&lt;b style=&quot;font-size:20px&quot;&gt;Контроллер скоринга&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Component] ASP.NET Core&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Команды и запросы GreenData&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3f2ff;fontColor=#102d44;strokeColor=#a64b00;strokeWidth=4;">
+          <mxGeometry as="geometry" x="65" y="180" width="285" height="125" />
+        </mxCell>
+        <mxCell id="app" value="&lt;b style=&quot;font-size:20px&quot;&gt;Сервис сценариев&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Component] C#&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Оркестрация проверки&lt;br&gt;FR-01–FR-12&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3f2ff;fontColor=#102d44;strokeColor=#a64b00;strokeWidth=4;">
+          <mxGeometry as="geometry" x="433" y="180" width="300" height="125" />
+        </mxCell>
+        <mxCell id="rules" value="&lt;b style=&quot;font-size:20px&quot;&gt;Правила скоринга&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Component] C#&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Актуальность и переходы&lt;br&gt;FR-03, FR-04, FR-06–FR-10, FR-12&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3f2ff;fontColor=#102d44;strokeColor=#a64b00;strokeWidth=4;">
+          <mxGeometry as="geometry" x="817" y="180" width="278" height="125" />
+        </mxCell>
+        <mxCell id="identity" value="&lt;b style=&quot;font-size:20px&quot;&gt;Адаптер GreenData&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Component] C# Middleware&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Проверка токена и роли&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3f2ff;fontColor=#102d44;strokeColor=#8ca9be;">
+          <mxGeometry as="geometry" x="65" y="460" width="285" height="125" />
+        </mxCell>
+        <mxCell id="repo" value="&lt;b style=&quot;font-size:20px&quot;&gt;Репозиторий скоринга&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Component] Npgsql&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Проверки, связи, документы и аудит&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3f2ff;fontColor=#102d44;strokeColor=#a64b00;strokeWidth=4;">
+          <mxGeometry as="geometry" x="433" y="460" width="300" height="125" />
+        </mxCell>
+        <mxCell id="outbox" value="&lt;b style=&quot;font-size:20px&quot;&gt;Журнал событий&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Component] C# / Npgsql&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Запись события, аренда и подтверждение&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3f2ff;fontColor=#102d44;strokeColor=#8ca9be;">
+          <mxGeometry as="geometry" x="817" y="460" width="278" height="125" />
+        </mxCell>
+        <mxCell id="delivery" value="&lt;b style=&quot;font-size:20px&quot;&gt;Контроллер доставки&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Component] ASP.NET Core&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Внутренние endpoints для обработчика&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3f2ff;fontColor=#102d44;strokeColor=#8ca9be;">
+          <mxGeometry as="geometry" x="65" y="735" width="285" height="125" />
+        </mxCell>
+        <mxCell id="db" value="&lt;b style=&quot;font-size:20px&quot;&gt;База скоринга&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Container: Database] PostgreSQL&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Данные и outbox&lt;/span&gt;" parent="1" vertex="1" style="shape=cylinder3;boundedLbl=1;size=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#d7eafb;fontColor=#102d44;strokeColor=#a64b00;strokeWidth=4;">
+          <mxGeometry as="geometry" x="1295" y="462" width="263" height="125" />
+        </mxCell>
+        <mxCell id="green" value="&lt;b style=&quot;font-size:20px&quot;&gt;GreenData&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[External System]&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Отправляет команды&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e9edf1;fontColor=#20344a;strokeColor=#8ca9be;">
+          <mxGeometry as="geometry" x="1305" y="164" width="258" height="116" />
+        </mxCell>
+        <mxCell id="worker" value="&lt;b style=&quot;font-size:20px&quot;&gt;Обработчик событий&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;[Container: Worker] .NET Worker Service&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px&quot;&gt;Получает события&lt;/span&gt;" parent="1" vertex="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#d7eafb;fontColor=#102d44;strokeColor=#8ca9be;">
+          <mxGeometry as="geometry" x="1295" y="733" width="263" height="128" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="green" target="http" style="html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#43627a;strokeWidth=2;exitX=0.5;exitY=0.0;entryX=0.4982456140350877;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1434" y="119" />
+              <mxPoint x="207" y="119" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label0" parent="1" vertex="1" value="&lt;b&gt;Передаёт команду и контекст&lt;/b&gt;&lt;br&gt;HTTPS/REST" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fillColor=#ffffff;">
+          <mxGeometry as="geometry" x="723.5" y="79" width="201" height="34" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="http" target="app" style="html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#43627a;strokeWidth=2;exitX=1.0;exitY=0.6;entryX=0.0;entryY=0.6;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label1" parent="1" vertex="1" value="&lt;b&gt;Команда&lt;/b&gt;&lt;br&gt;вызов" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fillColor=#ffffff;">
+          <mxGeometry as="geometry" x="358.5" y="214" width="65" height="34" />
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="app" target="rules" style="html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#43627a;strokeWidth=2;exitX=1.0;exitY=0.6;entryX=0.0;entryY=0.6;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label2" parent="1" vertex="1" value="&lt;b&gt;Проверка&lt;/b&gt;&lt;br&gt;вызов" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fillColor=#ffffff;">
+          <mxGeometry as="geometry" x="741.0" y="214" width="68" height="34" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="http" target="identity" style="html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#43627a;strokeWidth=2;exitX=0.4982456140350877;exitY=1.0;entryX=0.4982456140350877;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label3" parent="1" vertex="1" value="&lt;b&gt;Проверяет доступ&lt;/b&gt;&lt;br&gt;in-process" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fillColor=#ffffff;">
+          <mxGeometry as="geometry" x="145.0" y="355" width="124" height="34" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="app" target="repo" style="html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#43627a;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label4" parent="1" vertex="1" value="&lt;b&gt;Сохраняет переход и аудит&lt;/b&gt;&lt;br&gt;in-process" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fillColor=#ffffff;">
+          <mxGeometry as="geometry" x="489.5" y="355" width="187" height="34" />
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="app" target="outbox" style="html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#43627a;strokeWidth=2;exitX=0.7933333333333333;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="671" y="418" />
+              <mxPoint x="956" y="418" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label5" parent="1" vertex="1" value="&lt;b&gt;Регистрирует событие в той же транзакции&lt;/b&gt;&lt;br&gt;in-process" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fillColor=#ffffff;">
+          <mxGeometry as="geometry" x="759.0" y="378" width="292" height="34" />
+        </mxCell>
+        <mxCell id="e6" parent="1" edge="1" source="repo" target="db" style="html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#43627a;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.49429657794676807;entryY=1.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="583" y="669" />
+              <mxPoint x="1425" y="669" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label6" parent="1" vertex="1" value="&lt;b&gt;Читает и записывает данные&lt;/b&gt;&lt;br&gt;SQL/TCP" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fillColor=#ffffff;">
+          <mxGeometry as="geometry" x="913.0" y="629" width="194" height="34" />
+        </mxCell>
+        <mxCell id="e7" parent="1" edge="1" source="outbox" target="db" style="html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#43627a;strokeWidth=2;exitX=1.0;exitY=0.52;entryX=0.0;entryY=0.504;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label7" parent="1" vertex="1" value="&lt;b&gt;Пишет и выдаёт события&lt;/b&gt;&lt;br&gt;SQL/TCP" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fillColor=#ffffff;">
+          <mxGeometry as="geometry" x="1112.0" y="485" width="166" height="34" />
+        </mxCell>
+        <mxCell id="e8" parent="1" edge="1" source="worker" target="delivery" style="html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#43627a;strokeWidth=2;exitX=0.0;exitY=0.453125;entryX=1.0;entryY=0.448;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label8" parent="1" vertex="1" value="&lt;b&gt;Запрашивает события и передаёт итог доставки&lt;/b&gt;&lt;br&gt;HTTPS/REST" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fillColor=#ffffff;">
+          <mxGeometry as="geometry" x="663.0" y="750" width="320" height="34" />
+        </mxCell>
+        <mxCell id="e9" parent="1" edge="1" source="delivery" target="outbox" style="html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#43627a;strokeWidth=2;exitX=1.0;exitY=0.072;entryX=0.5;entryY=1.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="390" y="708" />
+              <mxPoint x="956" y="708" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label9" parent="1" vertex="1" value="&lt;b&gt;Бронирует или подтверждает событие&lt;/b&gt;&lt;br&gt;in-process" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fillColor=#ffffff;">
+          <mxGeometry as="geometry" x="617.0" y="668" width="250" height="34" />
+        </mxCell>
+        <mxCell id="lab3-legend" value="Оранжевая рамка — компоненты сценария и база данных за границей API" parent="1" vertex="1" style="text;html=1;align=left;fontSize=19;fontStyle=1;fontColor=#a64b00;">
+          <mxGeometry as="geometry" x="40" y="896" width="1300" height="34" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
